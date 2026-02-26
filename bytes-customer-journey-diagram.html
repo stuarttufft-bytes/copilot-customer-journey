@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bytes Software Services | Microsoft AI &amp; Copilot Customer Journey</title>
+    <link rel="stylesheet" href="https://bytesuk-power-platform.github.io/bytes-theme-library/latest/bytes-theme.css">
+    <script src="https://bytesuk-power-platform.github.io/bytes-theme-library/latest/bytes-theme.js"></script>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+        html { font-size: 16px; }
+
+        body {
+            margin: 0; padding: 0;
+            background: var(--bytes-background);
+            font-family: var(--bytes-font);
+            color: var(--bytes-text);
+            line-height: 1.55;
+            padding-top: 58px;
+        }
+
+        /* ── TOPBAR ── */
+        .topbar {
+            position: fixed; top: 0; left: 0; right: 0; height: 52px;
+            background: var(--bytes-secondary);
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 28px; z-index: 200;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        .topbar-left { display: flex; align-items: center; gap: 12px; }
+        .topbar-left img { height: 20px; width: auto; display: block; }
+        .topbar-divider { width: 1px; height: 20px; background: rgba(255,255,255,0.22); }
+        .topbar-ms img { height: 16px; width: auto; filter: brightness(0) invert(1); opacity: 0.8; }
+        .topbar-title { font-size: 0.78rem; font-weight: 600; color: rgba(255,255,255,0.65); letter-spacing: 0.08em; text-transform: uppercase; }
+        .topbar-right { display: flex; align-items: center; gap: 10px; }
+
+        /* ── PAGE ── */
+        .page { max-width: 1080px; margin: 0 auto; padding: 40px 28px 72px; }
+
+        /* ── HERO ── */
+        .hero {
+            background: linear-gradient(130deg, var(--bytes-secondary) 0%, var(--bytes-primary) 100%);
+            border-radius: 14px; padding: 44px 48px;
+            color: #fff; margin-bottom: 32px;
+            position: relative; overflow: hidden;
+        }
+        .hero::after {
+            content: ''; position: absolute; right: -80px; top: -80px;
+            width: 300px; height: 300px; border-radius: 50%;
+            background: rgba(255,255,255,0.05); pointer-events: none;
+        }
+        .hero-top { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+        .hero-pill {
+            display: flex; align-items: center; gap: 7px;
+            background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.22);
+            border-radius: 999px; padding: 5px 13px 5px 9px;
+        }
+        .hero-pill img { height: 18px; width: auto; filter: brightness(0) invert(1); opacity: 0.88; }
+        .hero-pill span { font-size: 0.76rem; font-weight: 600; color: rgba(255,255,255,0.9); }
+        .hero-pill-divider { width: 1px; height: 18px; background: rgba(255,255,255,0.25); }
+        .hero h1 { font-size: 2.2rem; font-weight: 800; color: #fff; margin: 0 0 10px; line-height: 1.18; max-width: 600px; }
+        .hero p { font-size: 1rem; opacity: 0.85; max-width: 560px; margin: 0; color: #fff; }
+
+        /* ── LEGEND ── */
+        .legend {
+            display: flex; gap: 18px; flex-wrap: wrap;
+            margin-bottom: 32px; padding: 12px 18px;
+            background: var(--bytes-surface); border: 1px solid var(--bytes-border); border-radius: 9px;
+        }
+        .legend-item { display: flex; align-items: center; gap: 7px; font-size: 0.78rem; color: var(--bytes-text-muted); font-weight: 600; }
+        .l-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+        .l-dash { width: 22px; height: 0; border-top: 2px dashed var(--bytes-primary); opacity: 0.5; }
+        .journey-guide {
+            margin: -16px 0 28px;
+            padding: 14px 18px;
+            background: var(--bytes-background-alt);
+            border: 1px solid var(--bytes-border);
+            border-left: 4px solid var(--bytes-primary);
+            border-radius: 9px;
+        }
+        .journey-guide h3 {
+            margin: 0 0 8px;
+            font-size: 0.92rem;
+            color: var(--bytes-text);
+        }
+        .journey-guide p {
+            margin: 0;
+            font-size: 0.84rem;
+            color: var(--bytes-text-muted);
+            line-height: 1.5;
+        }
+
+        /* ── CONNECTOR ── */
+        .connector {
+            display: flex; justify-content: center; align-items: center; height: 32px;
+            position: relative;
+        }
+        .connector::before {
+            content: ''; position: absolute; top: 0; bottom: 0; left: 50%;
+            width: 2px; background: var(--bytes-primary); opacity: 0.18; transform: translateX(-50%);
+        }
+        .connector-arrow { position: relative; z-index: 1; background: var(--bytes-background); padding: 0 6px; color: var(--bytes-primary); font-size: 1.1rem; opacity: 0.55; }
+
+        /* ── BRANCH LABEL ── */
+        .branch-label {
+            display: flex; align-items: center; gap: 10px; margin-bottom: 12px;
+            font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--bytes-text-muted);
+        }
+        .branch-label::before, .branch-label::after { content: ''; flex: 1; height: 1px; background: var(--bytes-border); }
+
+        .branch-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+        /* ── PARALLEL SECTION ── */
+        .parallel-wrap {
+            margin: 32px 0; padding: 22px 20px 20px;
+            background: var(--bytes-background-alt);
+            border: 2px dashed var(--bytes-border); border-radius: 12px; position: relative;
+        }
+        .parallel-badge {
+            position: absolute; top: -11px; left: 20px;
+            background: var(--bytes-background-alt); padding: 0 8px;
+            font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 0.1em; color: var(--bytes-text-muted);
+            border: 1px dashed var(--bytes-border); border-radius: 999px;
+        }
+        .parallel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+        /* ── CONVERGE ── */
+        .converge {
+            display: flex; align-items: center; gap: 10px;
+            font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 0.1em; color: var(--bytes-success);
+            margin: 6px 0;
+        }
+        .converge::before, .converge::after { content: ''; flex: 1; height: 1px; background: var(--bytes-success); opacity: 0.25; }
+
+        .final-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+        /* ── STOP CARD ── */
+        .card {
+            background: var(--bytes-surface);
+            border: 1px solid var(--bytes-border);
+            border-radius: 12px;
+            padding: 22px 22px 18px;
+            box-shadow: var(--bytes-shadow-sm);
+            position: relative; overflow: hidden;
+            transition: box-shadow 0.22s, transform 0.22s, border-color 0.22s;
+            display: flex; flex-direction: column; gap: 14px;
+        }
+        .card:hover { box-shadow: var(--bytes-shadow-md); transform: translateY(-2px); border-color: var(--bytes-primary); }
+
+        /* colour bar on top */
+        .card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+        .c-primary::before   { background: var(--bytes-primary); }
+        .c-navy::before      { background: var(--bytes-secondary); }
+        .c-green::before     { background: var(--bytes-success); }
+        .c-purple::before    { background: #7c5cbf; }
+        .c-pink::before      { background: #db2777; }
+        .c-amber::before     { background: var(--bytes-warning); }
+        .c-teal::before      { background: #0d9488; }
+        .c-blue::before      { background: #0078d4; }
+
+        /* ── CARD HEADER ── */
+        .card-header { display: flex; align-items: flex-start; gap: 12px; }
+        .card-num-col { display: flex; flex-direction: column; align-items: center; gap: 5px; flex-shrink: 0; }
+        .card-num {
+            width: 32px; height: 32px; border-radius: 50%;
+            background: var(--bytes-primary); color: #fff;
+            font-weight: 800; font-size: 0.85rem;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .num-primary { background: var(--bytes-primary); }
+        .num-navy    { background: var(--bytes-secondary); }
+        .num-green   { background: var(--bytes-success); }
+        .num-purple  { background: #7c5cbf; }
+        .num-pink    { background: #db2777; }
+        .num-amber   { background: var(--bytes-warning); color: #000; }
+        .num-teal    { background: #0d9488; }
+        .num-blue    { background: #0078d4; }
+
+        .card-badge {
+            font-size: 0.62rem; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 0.07em; padding: 2px 7px; border-radius: 999px; white-space: nowrap;
+            background: var(--bytes-info-bg); color: var(--bytes-info);
+        }
+        .badge-entry    { background: var(--bytes-success-bg); color: var(--bytes-success); }
+        .badge-parallel { background: #f3f0ff; color: #7c5cbf; }
+        .badge-adv      { background: var(--bytes-error-bg); color: var(--bytes-error); }
+        .badge-m365     { background: #dbeafe; color: #0078d4; }
+        .badge-pink     { background: #fdf2f8; color: #db2777; }
+        .badge-teal     { background: #f0fdf9; color: #0d9488; }
+
+        .card-title-col { flex: 1; }
+        .card-title-row { display: flex; align-items: center; gap: 8px; margin-bottom: 3px; }
+        .card-product-icon { height: 20px; width: auto; flex-shrink: 0; }
+        .card-title { font-size: 1rem; font-weight: 700; margin: 0; line-height: 1.2; color: var(--bytes-text); }
+        .card-sub { font-size: 0.78rem; color: var(--bytes-text-muted); font-style: italic; }
+
+        /* ── CARD BODY ── */
+        .card-desc { font-size: 0.87rem; color: var(--bytes-text-muted); margin: 0; line-height: 1.55; }
+
+        /* ── PILLARS (icon + label chips) ── */
+        .card-pillars { display: flex; flex-wrap: wrap; gap: 7px; }
+        .pillar {
+            display: flex; align-items: center; gap: 6px;
+            font-size: 0.76rem; font-weight: 600; color: var(--bytes-text);
+            background: var(--bytes-background-alt); border: 1px solid var(--bytes-border);
+            border-radius: 6px; padding: 4px 10px;
+        }
+        .pillar-icon { font-size: 0.85rem; }
+
+        /* ── XS FEATURED STEPS ── */
+        .xs-steps { display: flex; flex-direction: column; gap: 8px; }
+        .xs-step {
+            display: flex; align-items: baseline; gap: 12px;
+            background: var(--bytes-background-alt);
+            border: 1px solid var(--bytes-border);
+            border-radius: 8px; padding: 9px 14px;
+            font-size: 0.86rem; color: var(--bytes-text-muted); line-height: 1.45;
+        }
+        .xs-step-num {
+            width: 22px; height: 22px; min-width: 22px;
+            border-radius: 50%;
+            background: var(--bytes-primary);
+            color: #fff; font-weight: 700; font-size: 0.75rem;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+        }
+        .xs-step-body strong { color: var(--bytes-text); }
+
+        /* ── OUTCOME BAR ── */
+        .card-outcome {
+            background: var(--bytes-info-bg);
+            border-left: 3px solid var(--bytes-primary);
+            border-radius: 0 7px 7px 0;
+            padding: 8px 12px;
+            font-size: 0.8rem; color: var(--bytes-text); line-height: 1.45;
+        }
+        .card-outcome strong { color: var(--bytes-primary); }
+
+        /* ── END STATE ── */
+        .end-state {
+            background: linear-gradient(130deg, var(--bytes-secondary) 0%, var(--bytes-primary) 100%);
+            border-radius: 12px; padding: 32px 36px; color: #fff;
+            text-align: center; margin-top: 28px;
+        }
+        .end-state h2 { font-size: 1.4rem; color: #fff; margin: 0 0 8px; }
+        .end-logo { height: 28px; width: auto; margin-bottom: 20px; opacity: 0.92; filter: brightness(0) invert(1); display: block; margin-left: auto; margin-right: auto; }
+        .end-state p { opacity: 0.85; font-size: 0.92rem; margin: 0; }
+        .end-chips { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+        .end-chip {
+            background: rgba(255,255,255,0.13); border: 1px solid rgba(255,255,255,0.22);
+            border-radius: 999px; padding: 5px 14px; font-size: 0.78rem; font-weight: 600; color: #fff;
+        }
+
+        /* ── A11Y ── */
+        .a11y-btn {
+            display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px;
+            font-family: var(--bytes-font); font-size: 0.75rem; font-weight: 600;
+            color: rgba(255,255,255,0.75); background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2); border-radius: 5px; cursor: pointer; transition: all 0.2s;
+        }
+        .a11y-btn:hover { background: rgba(255,255,255,0.18); color: #fff; }
+        .a11y-hide-btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 26px; height: 26px;
+            font-family: var(--bytes-font); font-size: 0.9rem; font-weight: 700;
+            color: rgba(255,255,255,0.75); background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.22); border-radius: 5px; cursor: pointer;
+            transition: all 0.2s;
+        }
+        .a11y-hide-btn:hover { background: rgba(255,255,255,0.18); color: #fff; }
+        .a11y-panel {
+            display: none; position: fixed; top: 60px; right: 16px;
+            background: var(--bytes-surface); border: 1px solid var(--bytes-border);
+            border-radius: 9px; padding: 14px; box-shadow: var(--bytes-shadow-lg); z-index: 300; min-width: 240px;
+        }
+        .a11y-panel.open { display: block; }
+        .a11y-restore {
+            display: none;
+            position: fixed; right: 14px; bottom: 14px; z-index: 350;
+            padding: 7px 12px;
+            font-family: var(--bytes-font); font-size: 0.78rem; font-weight: 600;
+            color: #fff; background: var(--bytes-primary);
+            border: 1px solid rgba(255,255,255,0.25); border-radius: 999px; cursor: pointer;
+            box-shadow: var(--bytes-shadow-md);
+        }
+        .a11y-restore:hover { background: var(--bytes-primary-dark); }
+
+        /* ── ANIM ── */
+        .fade-up { opacity: 0; transform: translateY(18px); transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22,1,0.36,1); }
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 680px) {
+            .branch-row, .parallel-grid, .final-row { grid-template-columns: 1fr; }
+            .hero { padding: 32px 24px; }
+            .hero h1 { font-size: 1.7rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+    <div class="topbar-left">
+        <img src="assets/Bytes%202020_white_SVG.svg" alt="Bytes Software Services">
+        <div class="topbar-divider"></div>
+        <div class="topbar-ms"><img src="assets/microsoft-svgrepo-com.svg" alt="Microsoft"></div>
+    </div>
+    <div class="topbar-title">Microsoft Copilot &amp; AI · Customer Journey</div>
+    <div class="topbar-right">
+        <button class="a11y-btn" id="a11yBtn" aria-expanded="false" onclick="togglePanel()">⚙ Accessibility</button>
+        <button class="a11y-hide-btn" id="a11yHideBtn" aria-label="Hide accessibility controls" onclick="hideA11yControls()">×</button>
+        <div class="a11y-panel" id="a11yPanel"><div id="theme-controls"></div></div>
+    </div>
+</div>
+<button class="a11y-restore" id="a11yRestoreBtn" onclick="showA11yControls()">⚙ Accessibility</button>
+
+<div class="page">
+
+    <!-- HERO -->
+    <div class="hero fade-up">
+        <div class="hero-top">
+            <div class="hero-pill">
+                <img src="assets/Bytes%202020_white_SVG.svg" alt="Bytes Software Services">
+                <span>Bytes Software Services</span>
+            </div>
+            <div class="hero-pill-divider"></div>
+            <div class="hero-pill">
+                <img src="assets/microsoft-svgrepo-com.svg" alt="Microsoft">
+                <span>Microsoft Partner</span>
+            </div>
+        </div>
+        <h1>Your Microsoft Copilot &amp;<br>Power Platform Journey</h1>
+        <p>A modular engagement model that meets you where you are. Pick the stops that match your needs; not every stop is required for every organisation.</p>
+    </div>
+
+    <!-- LEGEND -->
+    <div class="legend fade-up" style="transition-delay:0.08s">
+        <div class="legend-item"><div class="l-dot" style="background:#0078d4"></div>M365 Adoption</div>
+        <div class="legend-item"><div class="l-dot" style="background:var(--bytes-primary)"></div>Core path</div>
+        <div class="legend-item"><div class="l-dot" style="background:var(--bytes-warning)"></div>Optional branch</div>
+        <div class="legend-item"><div class="l-dot" style="background:#7c5cbf"></div>Parallel workstream</div>
+        <div class="legend-item"><div class="l-dash"></div>Can run independently</div>
+    </div>
+    <div class="journey-guide fade-up" style="transition-delay:0.09s">
+        <h3>How to use this journey map</h3>
+        <p>Start at Step 0 or Step 1 based on your current maturity, then follow the core path from top to bottom. Use optional branches when they match your priorities, and treat parallel workstreams as activities that can run alongside the main journey.</p>
+    </div>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- STOP 0: M365 COPILOT ADOPTION -->
+    <!-- ═══════════════════════════════════════════ -->
+    <div class="card c-blue fade-up" style="transition-delay:0.1s">
+        <div class="card-header">
+            <div class="card-num-col">
+                <div class="card-num num-blue">0</div>
+                <div class="card-badge badge-m365">M365</div>
+            </div>
+            <div class="card-title-col">
+                <div class="card-title-row">
+                    <img src="assets/m365copilot-icon.svg" alt="M365 Copilot" class="card-product-icon">
+                    <h2 class="card-title">M365 Copilot Adoption &amp; Deployment Accelerator</h2>
+                </div>
+                <div class="card-sub">Drive measurable usage across the organisation</div>
+            </div>
+        </div>
+        <p class="card-desc">For organisations with M365 Copilot licences who want to go beyond rollout and achieve real, lasting adoption. We embed structured activity alongside your deployment so the investment actually lands.</p>
+        <div class="card-pillars">
+            <div class="pillar"><span class="pillar-icon">🔍</span>Use Case Discovery</div>
+            <div class="pillar"><span class="pillar-icon">🎭</span>Art of the Possible Sessions</div>
+            <div class="pillar"><span class="pillar-icon">🎓</span>App Masterclasses</div>
+            <div class="pillar"><span class="pillar-icon">✍️</span>Prompting Masterclasses</div>
+            <div class="pillar"><span class="pillar-icon">⚡</span>Prompt-a-thons</div>
+            <div class="pillar"><span class="pillar-icon">🏆</span>Champions Programme</div>
+            <div class="pillar"><span class="pillar-icon">🏛️</span>Centre of Excellence</div>
+            <div class="pillar"><span class="pillar-icon">📊</span>Adoption Metrics &amp; Reviews</div>
+        </div>
+        <div class="card-outcome">
+            <strong>Outcome:</strong> Measurable Copilot usage, a trained champion network, a live Centre of Excellence, and a business case showing ROI.
+        </div>
+    </div>
+
+    <div class="connector"><div class="connector-arrow">↓</div></div>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- STOP 1: COPILOT XS DISCOVERY — FEATURED -->
+    <!-- ═══════════════════════════════════════════ -->
+    <div class="card c-primary fade-up" style="transition-delay:0.13s">
+        <div class="card-header">
+            <div class="card-num-col">
+                <div class="card-num num-primary">1</div>
+                <div class="card-badge badge-entry">Start here</div>
+            </div>
+            <div class="card-title-col">
+                <div class="card-title-row">
+                    <img src="assets/Copilot-Studio.svg" alt="Copilot Studio" class="card-product-icon">
+                    <h2 class="card-title">Copilot XS: Agentic Use Case Discovery Workshop</h2>
+                </div>
+                <div class="card-sub">Art of the possible · Use case discovery · Governance foundations · Design briefing</div>
+            </div>
+        </div>
+        <p class="card-desc">The starting point for almost every engagement. We bring business and IT into the same room, align on language and expectations, and turn "AI ideas" into a prioritised, build-ready shortlist with governance guardrails in place from day one.</p>
+        <div class="xs-steps">
+            <div class="xs-step"><div class="xs-step-num">1</div><div class="xs-step-body"><strong>Orientation:</strong> Copilot landscape, agent framing (Chat vs M365 vs Studio), L1/L2/L3 models</div></div>
+            <div class="xs-step"><div class="xs-step-num">2</div><div class="xs-step-body"><strong>Discovery:</strong> Facilitated process friction mapping, 5–10 candidate use cases with trigger/system/effort capture</div></div>
+            <div class="xs-step"><div class="xs-step-num">3</div><div class="xs-step-body"><strong>Prioritisation:</strong> Group scoring (Value, Feasibility, Risk), ranked shortlist with Now/Next/Later positioning</div></div>
+            <div class="xs-step"><div class="xs-step-num">4</div><div class="xs-step-body"><strong>Readiness and Governance:</strong> Licensing, environments, DLP posture, Entra ID, Copilot Studio governance controls</div></div>
+            <div class="xs-step"><div class="xs-step-num">5</div><div class="xs-step-body"><strong>Design Briefing:</strong> 1–2 completed Agent Design Briefs for top "Now" candidates</div></div>
+            <div class="xs-step"><div class="xs-step-num">6</div><div class="xs-step-body"><strong>Executive Readout:</strong> 1-page summary, recommended next engagement path, 30/60/90-day view</div></div>
+        </div>
+        <div class="card-outcome">
+            <strong>Outcome:</strong> Prioritised use case shortlist, Agent Design Briefs for immediate candidates, governance snapshot, and a clear recommended path forward.
+        </div>
+    </div>
+
+    <div class="connector"><div class="connector-arrow">↓</div></div>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- BRANCH 2A / 2B -->
+    <!-- ═══════════════════════════════════════════ -->
+    <div class="branch-label">Choose your path, or run both</div>
+    <div class="branch-row">
+
+        <!-- 2A -->
+        <div class="card c-navy fade-up" style="transition-delay:0.16s">
+            <div class="card-header">
+                <div class="card-num-col">
+                    <div class="card-num num-navy">2A</div>
+                    <div class="card-badge">Platform</div>
+                </div>
+                <div class="card-title-col">
+                    <div class="card-title-row">
+                        <h3 class="card-title">Power Platform Foundations</h3>
+                    </div>
+                    <div class="card-sub">Assessment, CoE setup, and governance baseline</div>
+                </div>
+            </div>
+            <p class="card-desc">Stand up the foundations properly before building on them. We validate your tenant, deploy the CoE Starter Kit, configure a Governance Agent, and surface the policy gaps that would cause problems later.</p>
+            <div class="card-pillars">
+                <div class="pillar"><span class="pillar-icon">✅</span>Tenant and Licensing Validation</div>
+                <div class="pillar"><span class="pillar-icon">🏛️</span>CoE Starter Kit Deployment</div>
+                <div class="pillar"><span class="pillar-icon">🤖</span>Governance Agent Configuration</div>
+                <div class="pillar"><span class="pillar-icon">🛡️</span>DLP and Environment Review</div>
+                <div class="pillar"><span class="pillar-icon">📄</span>Findings Report and Roadmap</div>
+            </div>
+            <div class="card-outcome">
+                <strong>Outcome:</strong> Live CoE, deployed Governance Agent, and a prioritised remediation roadmap.
+            </div>
+        </div>
+
+        <!-- 2B -->
+        <div class="card c-green fade-up" style="transition-delay:0.19s">
+            <div class="card-header">
+                <div class="card-num-col">
+                    <div class="card-num num-green">2B</div>
+                    <div class="card-badge">Agents</div>
+                </div>
+                <div class="card-title-col">
+                    <div class="card-title-row">
+                        <img src="assets/Copilot-Studio.svg" alt="Copilot Studio" class="card-product-icon">
+                        <h3 class="card-title">Copilot Studio Deployment Accelerator</h3>
+                    </div>
+                    <div class="card-sub">Design, build, test, deploy, and hand over</div>
+                </div>
+            </div>
+            <p class="card-desc">Take the Agent Design Briefs from Stop 1 and turn them into working, production-deployed agents. Iterative build cycles with structured UAT, feedback refinement, training, and full documentation handover.</p>
+            <div class="card-pillars">
+                <div class="pillar"><span class="pillar-icon">🎨</span>Agent Design Workshops</div>
+                <div class="pillar"><span class="pillar-icon">🔨</span>Build and Development Cycles</div>
+                <div class="pillar"><span class="pillar-icon">🧪</span>UAT and Feedback Refinement</div>
+                <div class="pillar"><span class="pillar-icon">🎓</span>Training and Knowledge Transfer</div>
+                <div class="pillar"><span class="pillar-icon">📦</span>Full Documentation Handover</div>
+            </div>
+            <div class="card-outcome">
+                <strong>Outcome:</strong> Deployed, validated agents with documentation, training recordings, and a clear expansion path.
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- PARALLEL WORKSTREAMS: 3 + 4 -->
+    <!-- ═══════════════════════════════════════════ -->
+    <div class="parallel-wrap fade-up" style="transition-delay:0.22s">
+        <div class="parallel-badge">Parallel or standalone workstreams</div>
+        <div class="branch-label" style="margin-bottom:14px;">Can run alongside any stop, or independently</div>
+        <div class="parallel-grid">
+
+            <!-- 3: DATA -->
+            <div class="card c-purple" style="margin:0">
+                <div class="card-header">
+                    <div class="card-num-col">
+                        <div class="card-num num-purple">3</div>
+                        <div class="card-badge badge-parallel">Data</div>
+                    </div>
+                    <div class="card-title-col">
+                        <div class="card-title-row">
+                            <h3 class="card-title">Data Discovery &amp; Information Protection</h3>
+                        </div>
+                        <div class="card-sub">Purview, sensitivity labels, and classification</div>
+                    </div>
+                </div>
+                <p class="card-desc">Understand what data you hold and how it is classified before deploying agents that touch it. Delivered with Bytes Software Services data specialists.</p>
+                <div class="card-pillars">
+                    <div class="pillar"><span class="pillar-icon">🔍</span>Purview Configuration</div>
+                    <div class="pillar"><span class="pillar-icon">🏷️</span>Sensitivity Labelling</div>
+                    <div class="pillar"><span class="pillar-icon">⚖️</span>Compliance Alignment</div>
+                    <div class="pillar"><span class="pillar-icon">🔒</span>DLP Policy Review</div>
+                    <div class="pillar"><span class="pillar-icon">📄</span>Risk Findings Report</div>
+                </div>
+                <div class="card-outcome">
+                    <strong>Outcome:</strong> Classified data estate, documented controls, and confidence for safe AI grounding.
+                </div>
+            </div>
+
+            <!-- 4: ADOPTION -->
+            <div class="card c-pink" style="margin:0">
+                <div class="card-header">
+                    <div class="card-num-col">
+                        <div class="card-num num-pink">4</div>
+                        <div class="card-badge badge-pink">Adoption</div>
+                    </div>
+                    <div class="card-title-col">
+                        <div class="card-title-row">
+                            <h3 class="card-title">Copilot Adoption &amp; Change Management</h3>
+                        </div>
+                        <div class="card-sub">The step most deployments skip, then regret</div>
+                    </div>
+                </div>
+                <p class="card-desc">Technology without adoption is shelfware. A structured change and communications engagement run alongside technical delivery so tools are actually used at scale.</p>
+                <div class="card-pillars">
+                    <div class="pillar"><span class="pillar-icon">🗺️</span>Stakeholder Mapping</div>
+                    <div class="pillar"><span class="pillar-icon">🏆</span>Champion Network</div>
+                    <div class="pillar"><span class="pillar-icon">📢</span>Communications Plan</div>
+                    <div class="pillar"><span class="pillar-icon">🎓</span>End-User Training</div>
+                    <div class="pillar"><span class="pillar-icon">📊</span>Adoption Metrics</div>
+                </div>
+                <div class="card-outcome">
+                    <strong>Outcome:</strong> Adoption runbook, communications plan, trained champions, and usage targets linked to outcomes.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="converge">Paths converge: mature and scale</div>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- STOPS 5 + 6 -->
+    <!-- ═══════════════════════════════════════════ -->
+    <div class="final-row">
+
+        <!-- 5 -->
+        <div class="card c-amber fade-up" style="transition-delay:0.25s">
+            <div class="card-header">
+                <div class="card-num-col">
+                    <div class="card-num num-amber">5</div>
+                    <div class="card-badge badge-adv">Advanced</div>
+                </div>
+                <div class="card-title-col">
+                    <div class="card-title-row">
+                        <h3 class="card-title">Full Power Platform Assessment &amp; Remediation</h3>
+                    </div>
+                    <div class="card-sub">Deep-dive across your entire estate</div>
+                </div>
+            </div>
+            <p class="card-desc">A structured deep-dive that surfaces what is there, what is risky, and what is misaligned, then delivers a prioritised remediation plan with hands-on resolution.</p>
+            <div class="card-pillars">
+                <div class="pillar"><span class="pillar-icon">📦</span>Full Estate Inventory</div>
+                <div class="pillar"><span class="pillar-icon">🔍</span>Process Discovery</div>
+                <div class="pillar"><span class="pillar-icon">⚠️</span>Risk Assessment</div>
+                <div class="pillar"><span class="pillar-icon">🔧</span>Remediation Delivery</div>
+                <div class="pillar"><span class="pillar-icon">📄</span>Governance Report</div>
+            </div>
+            <div class="card-outcome">
+                <strong>Outcome:</strong> Full estate visibility, remediated platform, and a governance-aligned baseline for confident scaling.
+            </div>
+        </div>
+
+        <!-- 6 -->
+        <div class="card c-teal fade-up" style="transition-delay:0.28s">
+            <div class="card-header">
+                <div class="card-num-col">
+                    <div class="card-num num-teal">6</div>
+                    <div class="card-badge badge-teal">Partner</div>
+                </div>
+                <div class="card-title-col">
+                    <div class="card-title-row">
+                        <img src="assets/Copilot-Studio.svg" alt="Copilot Studio" class="card-product-icon">
+                        <h3 class="card-title">Power Platform &amp; Copilot Studio Consultancy</h3>
+                    </div>
+                    <div class="card-sub">Retained expertise and bespoke development</div>
+                </div>
+            </div>
+            <p class="card-desc">Your embedded Microsoft AI and automation partner. We design and build solutions that go beyond out-of-the-box: custom APIs, Dataverse solutions, advanced agent architectures, and fully bespoke products on Power Platform.</p>
+            <div class="card-pillars">
+                <div class="pillar"><span class="pillar-icon">🔌</span>Custom API Integration</div>
+                <div class="pillar"><span class="pillar-icon">🗄️</span>Dataverse Solutions</div>
+                <div class="pillar"><span class="pillar-icon">🤖</span>Advanced Agent Builds</div>
+                <div class="pillar"><span class="pillar-icon">🛠️</span>Bespoke Product Development</div>
+                <div class="pillar"><span class="pillar-icon">🔄</span>Managed Service and MRR</div>
+            </div>
+            <div class="card-outcome">
+                <strong>Outcome:</strong> A trusted long-term partner building solutions unique to your business, keeping the platform healthy and AI investment compounding.
+            </div>
+        </div>
+    </div>
+
+    <!-- END STATE -->
+    <div class="end-state fade-up" style="transition-delay:0.32s">
+        <img src="assets/Bytes%202020_white_SVG.svg" alt="Bytes Software Services" class="end-logo">
+        <h2>Every step of the journey, we're with you.</h2>
+        <p>From first discovery to full deployment, Bytes Software Services brings the expertise, the structure, and the technical depth to turn Microsoft AI into a genuine business advantage.</p>
+        <div class="end-chips">
+            <div class="end-chip">Deployed Agents</div>
+            <div class="end-chip">Governance Baseline</div>
+            <div class="end-chip">Measurable Adoption</div>
+            <div class="end-chip">Data Controls</div>
+            <div class="end-chip">Bespoke Solutions</div>
+            <div class="end-chip">Ongoing Partnership</div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+if (typeof BytesTheme !== 'undefined') {
+    document.getElementById('theme-controls').innerHTML = BytesTheme.generateControls();
+    BytesTheme.applyTheme('light');
+}
+function togglePanel() {
+    const p = document.getElementById('a11yPanel');
+    const b = document.getElementById('a11yBtn');
+    const open = p.classList.toggle('open');
+    b.setAttribute('aria-expanded', open);
+}
+function hideA11yControls() {
+    document.getElementById('a11yBtn').style.display = 'none';
+    document.getElementById('a11yHideBtn').style.display = 'none';
+    document.getElementById('a11yPanel').classList.remove('open');
+    document.getElementById('a11yBtn').setAttribute('aria-expanded', 'false');
+    document.getElementById('a11yRestoreBtn').style.display = 'inline-flex';
+}
+function showA11yControls() {
+    document.getElementById('a11yBtn').style.display = 'inline-flex';
+    document.getElementById('a11yHideBtn').style.display = 'inline-flex';
+    document.getElementById('a11yRestoreBtn').style.display = 'none';
+}
+const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.06 });
+document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
